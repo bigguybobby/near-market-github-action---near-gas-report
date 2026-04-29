@@ -1,0 +1,63 @@
+name: "GitHub Action - NEAR gas report"
+description: "NEAR GitHub Action for gas-report"
+author: "cleaner_squad"
+branding:
+  icon: "zap"
+  color: "purple"
+inputs:
+  mode:
+    description: "Internal mode override"
+    required: false
+    default: "gas-report"
+  network:
+    description: "NEAR network: mainnet or testnet"
+    required: false
+    default: "testnet"
+  working_directory:
+    description: "Repository subdirectory to run commands in"
+    required: false
+    default: "."
+  dry_run:
+    description: "Do not perform network-changing operations"
+    required: false
+    default: "true"
+  command:
+    description: "Command to benchmark or run before reporting"
+    required: false
+    default: ""
+  targets:
+    description: "JSON array of deployment targets/accounts/contracts"
+    required: false
+    default: "[]"
+  job_id:
+    description: "NEAR Marketplace job id for marketplace modes"
+    required: false
+    default: ""
+  api_token:
+    description: "NEAR Marketplace API token; pass from secrets"
+    required: false
+    default: ""
+  deliverable_url:
+    description: "Deliverable URL for completion notification"
+    required: false
+    default: ""
+  title:
+    description: "Marketplace job title for post-job mode"
+    required: false
+    default: ""
+  description:
+    description: "Marketplace job description for post-job mode"
+    required: false
+    default: ""
+  amount:
+    description: "Marketplace budget/payment amount"
+    required: false
+    default: "0.5"
+outputs:
+  result:
+    description: "Machine-readable action result"
+  summary:
+    description: "Human-readable markdown summary"
+runs:
+  using: "node20"
+  main: "dist/index.js"

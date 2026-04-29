@@ -1,0 +1,14 @@
+name: Example - GitHub Action - NEAR gas report
+on:
+  workflow_dispatch:
+jobs:
+  run-action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          mode: "gas-report"
+          dry_run: "true"
+          job_id: "example-job-id"
+          deliverable_url: "https://github.com/example/repo"
